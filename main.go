@@ -98,13 +98,13 @@ func main() {
 		UIEvent: func(event peb.UIEvent) error {
 			switch event.Event.Kind {
 			case "open", "close", "visibilitychange":
-				fmt.Fprintf(os.Stderr, "%s: %s %s %s\n", event.ID, event.Event.Kind, event.Reason, event.Event.Value)
+				fmt.Fprintf(os.Stderr, "[DEBUG] %s: %s %s %s\n", event.ID, event.Event.Kind, event.Reason, event.Event.Value)
 			case "input":
 				if event.ID == "form" && event.Event.Ref == "name" {
 					name = event.Event.Value
 				}
 				if event.ID == "floating" {
-					fmt.Fprintf(os.Stderr, "搜索: %s\n", event.Event.Value)
+					fmt.Fprintf(os.Stderr, "[DEBUG] 搜索: %s\n", event.Event.Value)
 				}
 			case "change":
 				if event.ID == "floating" && event.Event.Ref == "outside" {
@@ -177,7 +177,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
+		fmt.Fprintln(os.Stderr, "[ERROR]", err)
 		os.Exit(1)
 	}
 }
